@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo el Perú protege a niñas, niños y adolescentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12213D; --ink-2:#0C1830;
+  --paper:#EFE8D8; --paper-soft: rgba(239,232,216,0.9);
+  --crimson:#B32A24; --crimson-soft: rgba(179,42,36,0.14);
+  --gold:#D6AE47; --gold-soft: rgba(214,174,71,0.14);
+  --muted: rgba(239,232,216,0.68);
+  --line: rgba(239,232,216,0.14);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:'Inter',sans-serif;overflow:hidden;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
+
+#deck{position:relative;width:100vw;height:100vh;}
+.slide{
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center;
+  padding:6vh 8vw; opacity:0; visibility:hidden; transform:translateY(16px);
+  transition:opacity .5s ease, transform .5s ease;
+  background:
+    radial-gradient(ellipse at 88% -8%, rgba(214,174,71,0.10), transparent 55%),
+    radial-gradient(ellipse at -8% 108%, rgba(179,42,36,0.14), transparent 45%),
+    var(--ink);
+}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0);z-index:2;}
+
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace; font-size:.76rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold); margin:0 0 .8rem; display:flex; align-items:center; gap:.55rem;
+}
+.eyebrow::before{content:"";width:24px;height:1.5px;background:var(--gold);display:inline-block;}
+
+h1.title{
+  font-family:'Fraunces',serif; font-weight:600; font-size:clamp(1.9rem,4vw,3.2rem);
+  line-height:1.08; margin:0 0 1rem; max-width:20ch; color:#F6F1E4; letter-spacing:-.01em;
+}
+.lede{font-size:clamp(.98rem,1.25vw,1.14rem); line-height:1.62; max-width:56ch; color:var(--muted);}
+
+.grid{display:grid; grid-template-columns:1.15fr .85fr; gap:2.6rem; align-items:center; max-width:1180px;}
+@media (max-width:900px){.grid{grid-template-columns:1fr; gap:1.2rem;}}
+
+.medal{
+  width:150px;height:150px;border-radius:50%;border:1.5px solid rgba(214,174,71,.55);
+  display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;
+  background:radial-gradient(circle at 35% 30%, rgba(214,174,71,.10), transparent 70%);
+}
+.medal::before{content:"";position:absolute;inset:9px;border:1px solid rgba(214,174,71,.28);border-radius:50%;}
+.medal svg{width:64px;height:64px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+@media (max-width:760px){.medal{width:88px;height:88px;} .medal svg{width:40px;height:40px;}}
+
+.tags{list-style:none;margin:1.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.6rem;max-width:640px;}
+.tags li{display:flex;gap:.75rem;align-items:flex-start;font-size:.92rem;line-height:1.5;color:rgba(239,232,216,.86);}
+.tag-chip{
+  font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--gold);
+  border:1px solid rgba(214,174,71,.4);border-radius:4px;padding:.15rem .45rem;white-space:nowrap;margin-top:.05rem;
+}
+
+.callout{
+  margin-top:1.6rem; max-width:680px; padding:1.3rem 1.6rem; border-left:3px solid var(--crimson);
+  background:linear-gradient(90deg, rgba(179,42,36,.10), transparent);
+  font-family:'Fraunces',serif; font-size:clamp(1.02rem,1.5vw,1.25rem); line-height:1.5; font-weight:500; color:#F6F1E4;
+}
+
+.cover-frame{display:flex;flex-direction:column;justify-content:center;height:100%;}
+.cover-title{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(2.3rem,5.6vw,4.6rem);line-height:1.03;margin:1rem 0 1.2rem;max-width:16ch;color:#F6F1E4;}
+.cover-sub{font-size:1.04rem;color:var(--muted);max-width:54ch;line-height:1.6;border-left:2px solid var(--crimson);padding-left:1rem;}
+.big-illustration{width:210px;height:210px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.cover-row{display:flex;gap:3rem;align-items:center;flex-wrap:wrap;}
+@media (max-width:820px){.cover-row{flex-direction:column-reverse;align-items:flex-start;gap:1.4rem;}}
+
+.chip-row{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:rgba(239,232,216,.5);}
+.chip-row strong{color:var(--gold);display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem;}
+
+/* chart slide */
+.chart-wrap{max-width:900px;margin-top:1.2rem;}
+.bar-row{display:grid;grid-template-columns:220px 1fr 46px;align-items:center;gap:.9rem;margin-bottom:.85rem;}
+.bar-label{font-size:.82rem;color:rgba(239,232,216,.8);text-align:right;}
+.bar-track{height:14px;background:rgba(239,232,216,.08);border-radius:2px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--crimson),var(--gold));border-radius:2px;width:0;transition:width 1s ease;}
+.bar-num{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--gold);}
+.chart-note{font-size:.78rem;color:rgba(239,232,216,.45);margin-top:1rem;max-width:640px;}
+
+footer.closing{max-width:760px;}
+
+#progress-track{position:fixed;top:0;left:0;width:100%;height:3px;background:rgba(239,232,216,.12);z-index:19;}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--crimson);z-index:20;transition:width .4s ease;}
+#brandmark{position:fixed;top:2.6vh;left:8vw;z-index:20;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;color:rgba(239,232,216,.4);text-transform:uppercase;}
+#counter{position:fixed;bottom:2.4vh;left:8vw;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:rgba(239,232,216,.5);letter-spacing:.05em;z-index:20;}
+#dots{position:fixed;top:2.6vh;right:7vw;display:flex;gap:7px;z-index:20;}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(239,232,216,.26);cursor:pointer;transition:background .2s,transform .2s;}
+.dot.active{background:var(--gold);transform:scale(1.35);}
+#nav-arrows{position:fixed;bottom:2vh;right:7vw;display:flex;gap:.6rem;z-index:20;}
+.nav-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(239,232,216,.3);background:rgba(239,232,216,.04);color:#F6F1E4;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:background .2s,transform .15s,border-color .2s;}
+.nav-btn:hover{background:rgba(214,174,71,.16);border-color:var(--gold);transform:translateY(-1px);}
+.nav-btn:disabled{opacity:.25;cursor:default;}
+@media (max-width:760px){#dots{display:none;}#brandmark{display:none;}.slide{padding:9vh 6vw 12vh;}}
+</style>
+</head>
+<body>
+
+<div id="progress-track"></div><div id="progress"></div>
+<div id="brandmark">Perú · Protección de la niñez y adolescencia</div>
+<div id="dots"></div>
+<div id="deck"></div>
+<div id="counter"></div>
+<div id="nav-arrows">
+  <button class="nav-btn" id="prevBtn" aria-label="Anterior">‹</button>
+  <button class="nav-btn" id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+/* ---------- Icon library (simple line illustrations, no stock art) ---------- */
+const ICONS = {
+  shield: `<path d="M24 4 8 10v11c0 12 7 19 16 23 9-4 16-11 16-23V10L24 4Z"/><path d="M17 24l5 5 10-11"/>`,
+  constitution: `<path d="M24 4 8 10v11c0 12 7 19 16 23 9-4 16-11 16-23V10L24 4Z"/><path d="M18 20h12M18 26h12M18 32h8"/>`,
+  books: `<path d="M24 10c-4-3-10-4-16-3v27c6-1 12 0 16 3 4-3 10-4 16-3V7c-6-1-12 0-16 3Z"/><path d="M24 10v27"/>`,
+  family: `<circle cx="15" cy="14" r="4"/><circle cx="33" cy="14" r="4"/><path d="M6 40c0-7 4-12 9-12s9 5 9 12"/><path d="M24 40c0-7 4-12 9-12s9 5 9 12"/>`,
+  scale: `<path d="M24 6v34M14 40h20M8 14h32M8 14l7 13a7 7 0 0 0 14 0L22 14M8 14l7 13a7 7 0 0 1-14 0L8 14Z" transform="translate(1,-1)"/>`,
+  heart: `<path d="M24 40S6 28 6 16a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 12-18 24-18 24Z"/>`,
+  id: `<rect x="7" y="12" width="34" height="24" rx="3"/><circle cx="17" cy="22" r="4"/><path d="M11 30c1.5-3 4.5-4.5 6-4.5s4.5 1.5 6 4.5M26 19h10M26 25h10M26 30h6"/>`,
+  homeheart: `<path d="M6 22 24 8l18 14"/><path d="M10 20v20h28V20"/><path d="M24 26c-4-4-10-1-10 3 0 5 10 10 10 10s10-5 10-10c0-4-6-7-10-3Z"/>`,
+  lock: `<rect x="12" y="21" width="24" height="18" rx="3"/><path d="M17 21v-6a7 7 0 0 1 14 0v6"/><circle cx="24" cy="30" r="2.2"/>`,
+  alert: `<path d="M24 4 8 10v11c0 12 7 19 16 23 9-4 16-11 16-23V10L24 4Z"/><path d="M24 16v10"/><circle cx="24" cy="30" r="1.5"/>`,
+  compass: `<circle cx="24" cy="24" r="18"/><path d="M30.5 17.5l-4 10-10 4 4-10 10-4Z"/>`,
+  handnoraise: `<path d="M24 4 8 10v11c0 12 7 19 16 23 9-4 16-11 16-23V10L24 4Z"/><path d="M16 16l16 16M32 16 16 32"/>`,
+  gavelbalance: `<circle cx="24" cy="24" r="18"/><path d="M15 24h18M24 15v18"/><circle cx="24" cy="24" r="3"/>`,
+  search: `<circle cx="20" cy="20" r="12"/><path d="M29 29l10 10"/>`,
+  link: `<path d="M18 30 12 36a6 6 0 0 1-8-8l6-6"/><path d="M30 18l6-6a6 6 0 0 1 8 8l-6 6"/><path d="M18 30l12-12"/>`,
+  school: `<path d="M6 20 24 10l18 10-18 10L6 20Z"/><path d="M14 24v10c4 3 16 3 20 0V24"/><path d="M42 20v10"/>`,
+  health: `<circle cx="24" cy="24" r="18"/><path d="M24 15v18M15 24h18"/>`,
+  suitcase: `<rect x="8" y="16" width="32" height="22" rx="3"/><path d="M18 16v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4"/>`,
+  gavel: `<path d="M8 40h16"/><path d="M22.5 17.5l8-8 9.5 9.5-8 8Z"/><path d="M14.5 25.5l8-8 6 6-8 8Z"/>`,
+  flagplan: `<path d="M10 4v40"/><path d="M10 6h24l-6 8 6 8H10Z"/>`,
+  network: `<circle cx="24" cy="9" r="4"/><circle cx="9" cy="35" r="4"/><circle cx="39" cy="35" r="4"/><path d="M24 13 11 31M24 13l13 18M13 35h22"/>`
+};
+function medal(key, size){
+  return `<div class="medal" ${size?`style="width:${size}px;height:${size}px"`:''}><svg viewBox="0 0 48 48">${ICONS[key]||ICONS.shield}</svg></div>`;
+}
+function bigIllustration(key){
+  return `<svg class="big-illustration" viewBox="0 0 48 48">${ICONS[key]||ICONS.shield}</svg>`;
+}
+
+/* ---------- Slide data (plain-language, grounded in the source document) ---------- */
+const SLIDES = [
+
+{type:'cover',
+  eyebrow:'Presentación en lenguaje sencillo',
+  title:'Así protege el Perú a niñas, niños y adolescentes',
+  sub:'Un recorrido —sin tecnicismos— por las leyes, decretos y planes que el Estado peruano ha creado para cuidarlos en la familia, la escuela, la salud, la justicia y también en internet.',
+  icon:'shield',
+  chips:[['Base','Constitución de 1993'],['Norma central','Código de los Niños y Adolescentes'],['Alcance','Cerca de 50 normas revisadas']]
+},
+
+{type:'content', icon:'constitution',
+  eyebrow:'El punto de partida',
+  title:'Todo nace en la Constitución',
+  lede:'La Constitución Política de 1993 no menciona artículo por artículo cómo cuidar a un niño, pero pone las bases de las que se desprende todo lo demás.',
+  tags:[
+    ['Art. 1','Reconoce la dignidad de la persona como valor supremo, también la de los niños.'],
+    ['Art. 4','Ordena proteger especialmente a la familia y a la maternidad.'],
+    ['Art. 6','Da a los padres el deber de alimentar, educar y dar seguridad a sus hijos.'],
+    ['Art. 12 y 22','Reconocen a la familia como base de la sociedad y protegen el trabajo, incluido el de los adolescentes.']
+  ]
+},
+
+{type:'content', icon:'books',
+  eyebrow:'Los dos pilares',
+  title:'Dos códigos que trabajan juntos',
+  lede:'Casi toda la protección diaria de un niño pasa por estas dos normas, que se complementan entre sí.',
+  tags:[
+    ['Ley 27337','El Código de los Niños y Adolescentes: reúne sus derechos a la vida, identidad, familia, salud y educación, y las medidas de protección frente a la violencia y la explotación (arts. 1 al 100 y 424).'],
+    ['D. Leg. 295','El Código Civil: regula a la familia, la patria potestad, los alimentos y la adopción, siempre que no lo cubra ya el Código de Niños.']
+  ]
+},
+
+{type:'chart',
+  eyebrow:'Antes de entrar en detalle',
+  title:'Un vistazo al bosque de normas',
+  lede:'El Perú no tiene una sola ley de protección infantil, sino un conjunto de instrumentos —leyes, decretos legislativos y reglamentos— agrupados por tema.',
+  bars:[
+    ['Trata y explotación', 9],
+    ['Violencia y buen trato', 8],
+    ['Acogimiento y búsqueda', 6],
+    ['Políticas y planes', 6],
+    ['Escuela sin violencia', 5],
+    ['Salud, viajes y digital', 5],
+    ['Justicia especializada', 3],
+    ['Garantía del interés superior', 2]
+  ],
+  note:'Conteo referencial, agrupado por tema a partir de las normas citadas en este documento. No incluye los dos códigos base.'
+},
+
+{type:'content', icon:'family',
+  eyebrow:'Código Civil · La familia',
+  title:'La familia, primer refugio del niño',
+  lede:'El Código Civil no ve a la familia solo como un vínculo afectivo: la trata como el primer lugar donde un niño debe recibir cuidado, educación, representación y apoyo económico.',
+  callout:'Los padres tienen el deber —no la simple opción— de sostener, educar, formar, proteger y representar a sus hijos. Y todos los hijos tienen los mismos derechos, nazcan o no dentro del matrimonio.'
+},
+
+{type:'content', icon:'scale',
+  eyebrow:'Código Civil · Patria potestad',
+  title:'Cuidar, no poseer',
+  lede:'La patria potestad es el conjunto de deberes y facultades de los padres sobre sus hijos menores: sirve para actuar por ellos y administrar sus bienes, siempre en beneficio del menor.',
+  tags:[
+    ['Normal','En el matrimonio la ejercen ambos padres; si hay separación, divorcio o nulidad, la ejerce quien tiene al hijo a su cargo.'],
+    ['Límite','Si los padres abusan de ella, la ley permite limitarla, suspenderla o incluso quitarla.'],
+    ['Voz propia','El hijo mayor de 16 años debe ser escuchado en las decisiones importantes que lo afecten, cuando sea posible.']
+  ]
+},
+
+{type:'content', icon:'heart',
+  eyebrow:'Código Civil · Alimentos',
+  title:'"Alimentos" es mucho más que comida',
+  lede:'En derecho de familia, este concepto cubre todo lo necesario para vivir con dignidad.',
+  callout:'Alimentación, vestido, vivienda, salud, educación y formación. Y el deber de los padres no termina automáticamente a los 18 años: si el hijo sigue estudiando con éxito o no puede valerse por sí mismo, la obligación continúa.'
+},
+
+{type:'content', icon:'id',
+  eyebrow:'Código Civil · Filiación',
+  title:'¿Quiénes son, legalmente, sus padres?',
+  lede:'De esta determinación nacen derechos como el nombre, los alimentos, la herencia y la propia patria potestad.',
+  tags:[
+    ['Matrimonial','El hijo nace dentro del matrimonio o en el plazo legal posterior a su disolución.'],
+    ['Extramatrimonial','El hijo nace fuera del matrimonio.'],
+    ['Prueba genética','El sistema privilegia la verdad biológica: si se acredita el vínculo, el niño obtiene el reconocimiento legal de esa relación.']
+  ]
+},
+
+{type:'content', icon:'homeheart',
+  eyebrow:'Código Civil · Adopción',
+  title:'Adopción: una nueva familia, con todos los derechos',
+  lede:'Permite que un niño sin una familia segura pase a ser hijo de otra persona con plenos efectos legales.',
+  callout:'Está pensada para dar al niño un entorno estable, no para beneficiar al adulto: exige solvencia moral del adoptante, intervención de una autoridad competente y control judicial o administrativo. Además, una vez hecha, es irrevocable.'
+},
+
+{type:'content', icon:'handnoraise',
+  eyebrow:'Código Civil · Controles y límites',
+  title:'Cuando la ley no confía a ciegas',
+  lede:'El derecho no presume que los padres siempre actuarán bien: por eso pone controles concretos.',
+  tags:[
+    ['Bienes del hijo','Los padres no pueden vender o gravar libremente sus bienes si eso les perjudica; para varios actos necesitan autorización judicial.'],
+    ['Conflicto de intereses','Si los intereses del padre y del hijo chocan, se nombra un curador especial que represente solo al menor.'],
+    ['Fin de la patria potestad','Se pierde o restringe por abandono, maltrato, conducta corruptora, falta de alimentos o peligro para el menor; termina, además, al llegar a la mayoría de edad.']
+  ]
+},
+
+{type:'content', icon:'family',
+  eyebrow:'Código Civil · Separación y divorcio',
+  title:'El niño primero, incluso en una ruptura',
+  lede:'Cuando hay separación o divorcio, el conflicto de la pareja no debe recaer sobre los hijos. El juez decide con prioridad:',
+  tags:[
+    ['1','Con quién vivirán los hijos.'],
+    ['2','Quién ejercerá la patria potestad.'],
+    ['3','Cuánto se pagará por alimentos.'],
+    ['4','Qué medidas convienen al bienestar del menor, incluso si los padres no se ponen de acuerdo.']
+  ]
+},
+
+{type:'content', icon:'alert',
+  eyebrow:'Frente a la violencia',
+  title:'Una red de leyes contra la violencia familiar',
+  lede:'La Ley N° 30364 busca prevenir, sancionar y erradicar la violencia contra la mujer y contra los integrantes de la familia, lo que incluye a niñas, niños y adolescentes.',
+  tags:[
+    ['DS 009-2016 y 004-2019-MIMP','Reglamentan y fortalecen los procedimientos de protección.'],
+    ['DL 1323','Fortalece la lucha contra el feminicidio y la violencia familiar.'],
+    ['DL 1386','Mejora los procedimientos de atención de la Ley 30364.'],
+    ['Ley 30862','Refuerza las normas para erradicar la violencia familiar contra niños y adolescentes.']
+  ]
+},
+
+{type:'content', icon:'handnoraise',
+  eyebrow:'Derecho al buen trato',
+  title:'Ni un solo golpe "para educar"',
+  lede:'La Ley N° 30403 prohíbe el castigo físico y humillante contra niñas, niños y adolescentes en cualquier espacio: el hogar, la escuela o cualquier otra institución.',
+  callout:'Su reglamento, el Decreto Supremo N° 003-2018-MIMP, ordena crear mecanismos concretos de prevención, denuncia y sanción frente a estos casos.'
+},
+
+{type:'content', icon:'compass',
+  eyebrow:'No es una opinión, es una garantía',
+  title:'El interés superior del niño, con reglas claras',
+  lede:'La Ley N° 30466 no se limita a repetir el principio: fija parámetros y garantías procesales concretas para aplicarlo en toda decisión judicial o administrativa.',
+  callout:'Su reglamento (D.S. N° 002-2018-MIMP) traduce ese principio en procedimientos: cómo debe evaluarse, en la práctica, qué es lo mejor para el niño en cada caso.'
+},
+
+{type:'content', icon:'homeheart',
+  eyebrow:'Cuando la familia no puede cuidar',
+  title:'Primero una familia, no un centro',
+  lede:'El Decreto Legislativo N° 1297 protege a quienes no tienen cuidados parentales o están en riesgo de perderlos, con una idea central: la desinstitucionalización.',
+  tags:[
+    ['La regla','Antes de llevar a un niño a un centro de acogida, se prioriza colocarlo con una familia.'],
+    ['DS 001-2018-MIMP, Ley 30690, DL 1377','Desarrollan y refuerzan los procedimientos de acogimiento familiar y adopción.'],
+    ['DL 1428 y su reglamento (DS 003-2019-IN)','Regulan la búsqueda y protección inmediata cuando un menor desaparece.']
+  ]
+},
+
+{type:'content', icon:'search',
+  eyebrow:'Contra la trata y la explotación',
+  title:'Protección frente a quienes buscan explotarlos',
+  lede:'Un bloque completo de normas está dedicado a prevenir y sancionar la trata de personas y la explotación sexual, con especial atención a las víctimas menores de edad.',
+  tags:[
+    ['Ley 28950 y su reglamento','Previenen y sancionan la trata y el tráfico ilícito de migrantes.'],
+    ['Ley 30925','Fortalece los espacios de acogida temporal para víctimas de trata.'],
+    ['Ley 30251 y 30262','Perfeccionan la tipificación del delito y su ejecución penal.'],
+    ['Ley 30901, 30920 y 30963','Inhabilitan de por vida a los condenados por delitos contra NNA, crean las Cámaras Gesell para no revictimizar a los menores en juicio, y endurecen las sanciones por explotación sexual.']
+  ]
+},
+
+{type:'content', icon:'school',
+  eyebrow:'En la escuela',
+  title:'Una escuela pensada sin violencia',
+  lede:'La Ley N° 29719 promueve la convivencia sin violencia dentro de las instituciones educativas.',
+  tags:[
+    ['DS 010-2012-ED y DS 004-2018-MINEDU','Fijan los procedimientos para prevenir y sancionar la violencia escolar.'],
+    ['Ley 30810','Fomenta una cultura de paz dentro de la educación básica.'],
+    ['Ley 30815','Incorpora en el currículo escolar contenidos para prevenir la violencia.']
+  ]
+},
+
+{type:'content', icon:'health',
+  eyebrow:'Salud, viajes y entorno digital',
+  title:'Protección en el día a día',
+  lede:'Otro grupo de normas cubre situaciones muy concretas de la vida cotidiana de un niño o adolescente.',
+  tags:[
+    ['Ley 30772','Garantiza atención educativa a los niños hospitalizados.'],
+    ['Ley 30947, Ley de Salud Mental','Protege también su bienestar psicológico.'],
+    ['Ley 30802 y Ley 30886','Regulan su ingreso a hospedajes y exigen autorización especial para que un menor viaje.'],
+    ['DS 093-2019-PCM','Reglamenta el uso seguro de internet y la tecnología por parte de niños y adolescentes (Ley 30254).']
+  ]
+},
+
+{type:'content', icon:'gavel',
+  eyebrow:'Cuando un adolescente comete una infracción',
+  title:'Una justicia distinta para los adolescentes',
+  lede:'El Decreto Legislativo N° 1348 crea el Código de Responsabilidad Penal de Adolescentes: un sistema penal juvenil especial, distinto al de los adultos.',
+  callout:'Se aplica a adolescentes entre 14 y 18 años, con un enfoque de reinserción social y protección especial, no solo de castigo. Su reglamento es el D.S. N° 004-2018-JUS.',
+},
+
+{type:'closing',
+  icon:'network',
+  eyebrow:'Para cerrar',
+  title:'Planes, presupuesto y una misma red',
+  lede:'Detrás de cada ley hay también una política de Estado que le da continuidad y presupuesto.',
+  tags:[
+    ['Ley 30362','Asigna recursos al Plan Nacional de Acción por la Infancia y la Adolescencia (PNAIA).'],
+    ['DS 003-2019-MIDIS','Crea la estrategia "Primero la Infancia" como política multisectorial.'],
+    ['PNAIA 2012–2021 y planes conexos','Suman esfuerzos contra el embarazo adolescente, la trata de personas y por los derechos humanos en general.']
+  ],
+  finalNote:'Desde la Constitución hasta el reglamento más específico, el mensaje de fondo se repite: el niño tiene derecho a crecer en una familia que lo cuide; si esa familia falla, el Estado busca otras formas de cuidado; y en cualquier disputa entre adultos, quien decide debe pensar primero en el niño.'
+}
+
+];
+
+/* ---------- Render ---------- */
+const deck = document.getElementById('deck');
+
+function renderTags(tags){
+  if(!tags) return '';
+  return `<ul class="tags">${tags.map(([c,t])=>`<li><span class="tag-chip">${c}</span><span>${t}</span></li>`).join('')}</ul>`;
+}
+
+function renderSlide(s, i){
+  if(s.type === 'cover'){
+    return `<section class="slide" data-idx="${i}">
+      <div class="cover-frame">
+        <p class="eyebrow">${s.eyebrow}</p>
+        <div class="cover-row">
+          <div>
+            <h1 class="cover-title">${s.title}</h1>
+            <p class="cover-sub">${s.sub}</p>
+          </div>
+          <div>${bigIllustration(s.icon)}</div>
+        </div>
+        <div class="chip-row">${s.chips.map(([k,v])=>`<div><strong>${k}</strong>${v}</div>`).join('')}</div>
+      </div>
+    </section>`;
+  }
+  if(s.type === 'chart'){
+    const max = Math.max(...s.bars.map(b=>b[1]));
+    return `<section class="slide" data-idx="${i}">
+      <p class="eyebrow">${s.eyebrow}</p>
+      <h1 class="title">${s.title}</h1>
+      <p class="lede">${s.lede}</p>
+      <div class="chart-wrap">
+        ${s.bars.map(([label,val])=>`
+          <div class="bar-row">
+            <div class="bar-label">${label}</div>
+            <div class="bar-track"><div class="bar-fill" data-w="${(val/max*100).toFixed(0)}"></div></div>
+            <div class="bar-num">${val}</div>
+          </div>`).join('')}
+      </div>
+      <p class="chart-note">${s.note}</p>
+    </section>`;
+  }
+  if(s.type === 'closing'){
+    return `<section class="slide" data-idx="${i}">
+      <div class="grid">
+        <div>
+          <p class="eyebrow">${s.eyebrow}</p>
+          <h1 class="title">${s.title}</h1>
+          <p class="lede">${s.lede}</p>
+          ${renderTags(s.tags)}
+          <p class="callout" style="margin-top:1.6rem;">${s.finalNote}</p>
+        </div>
+        ${medal(s.icon, 170)}
+      </div>
+    </section>`;
+  }
+  // default content slide
+  return `<section class="slide" data-idx="${i}">
+    <div class="grid">
+      <div>
+        <p class="eyebrow">${s.eyebrow}</p>
+        <h1 class="title">${s.title}</h1>
+        <p class="lede">${s.lede}</p>
+        ${renderTags(s.tags)}
+        ${s.callout ? `<p class="callout">${s.callout}</p>` : ''}
+      </div>
+      ${medal(s.icon)}
+    </div>
+  </section>`;
+}
+
+deck.innerHTML = SLIDES.map(renderSlide).join('');
+
+const slideEls = Array.from(document.querySelectorAll('.slide'));
+const total = slideEls.length;
+let current = 0;
+
+const progress = document.getElementById('progress');
+const counter = document.getElementById('counter');
+const dotsWrap = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+slideEls.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  d.addEventListener('click', () => goTo(i));
+  dotsWrap.appendChild(d);
+});
+const dots = Array.from(dotsWrap.children);
+
+function animateBars(slideEl){
+  slideEl.querySelectorAll('.bar-fill').forEach(el=>{
+    requestAnimationFrame(()=>{ el.style.width = el.dataset.w + '%'; });
+  });
+}
+
+function render(){
+  slideEls.forEach((s, i) => s.classList.toggle('active', i === current));
+  progress.style.width = ((current + 1) / total * 100) + '%';
+  counter.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current === total - 1;
+  animateBars(slideEls[current]);
+}
+function goTo(i){ current = Math.max(0, Math.min(total - 1, i)); render(); }
+function next(){ goTo(current + 1); }
+function prev(){ goTo(current - 1); }
+
+prevBtn.addEventListener('click', prev);
+nextBtn.addEventListener('click', next);
+window.addEventListener('keydown', (e) => {
+  if(['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); next(); }
+  if(['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); prev(); }
+  if(e.key === 'Home'){ goTo(0); }
+  if(e.key === 'End'){ goTo(total - 1); }
+});
+let touchStartX = null;
+document.addEventListener('touchstart', (e)=>{ touchStartX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', (e)=>{
+  if(touchStartX === null) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if(dx > 50) prev();
+  if(dx < -50) next();
+  touchStartX = null;
+}, {passive:true});
+
+render();
+</script>
+</body>
+</html>
